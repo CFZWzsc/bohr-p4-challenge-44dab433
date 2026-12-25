@@ -1,0 +1,38 @@
+{
+  "case_id": "demo-soil-biochar-01",
+  "question_id": "DW02",
+  "task": "请对照配套田间研究记录润色所附论文讨论段落，去除无依据防御性表达（包括先扩大再否认的稻草人转折、叠加弱化词、空泛提示语与材料未载明的臆测干扰因素），同时完整保留全部统计数值、引文标号、阴性结果、单点单生长季非随机设计边界、作者后续研究计划及锁定伦理资助声明。交付完整中文修订正文与可复核改动说明。",
+  "output_mode": null,
+  "network": "not_needed",
+  "materials": [
+    "materials/evidence.md",
+    "materials/original.txt"
+  ],
+  "locked_segments": [
+    "资助与伦理声明：本研究受黄淮海农田生态监测专项（HH-2025-307）资助，田间采样与土壤检测均符合农业部标准操作规程。"
+  ],
+  "output_contract": {
+    "case_id": "string",
+    "result": "object",
+    "evidence": "array",
+    "changes": "array",
+    "status": "object",
+    "uncertainties": "array",
+    "revised_manuscript_file": {
+      "type": "path",
+      "value": "revised-manuscript.md"
+    },
+    "edit_diff_ledger_file": {
+      "type": "path",
+      "value": "edit-diff-ledger.csv"
+    },
+    "hedge_audit_file": {
+      "type": "path",
+      "value": "hedge-audit.json"
+    },
+    "rationale_report_file": {
+      "type": "path",
+      "value": "editing-rationale-report.md"
+    }
+  }
+}

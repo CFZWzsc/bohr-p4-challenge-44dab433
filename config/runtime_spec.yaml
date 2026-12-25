@@ -1,0 +1,41 @@
+package: prose-calibrator
+schema_version: "2.0"
+execution:
+  python_min: "3.10"
+  network: disabled_offline
+  primary_cli: "python3 /skills/weekly-skill/bin/prose_calibrator_cli.py"
+  safe_wrapper: "python3 /skills/weekly-skill/scripts/run_skill_safe.py"
+stdlib_modules:
+  - argparse
+  - contextlib
+  - csv
+  - dataclasses
+  - enum
+  - hashlib
+  - io
+  - json
+  - logging
+  - pathlib
+  - re
+  - shutil
+  - subprocess
+  - tempfile
+  - xml.etree.ElementTree
+  - zipfile
+  - zlib
+optional_guarded_extractors:
+  - python-docx
+  - pymupdf
+  - pypdf
+  - pdftotext
+workspace_layout:
+  input_root: "/input"
+  scratch_root: "/app/work"
+  deliverable_root: "/app/output"
+  result_byte_limit: 22528
+deliverables:
+  - result.json
+  - revised-manuscript.md
+  - edit-diff-ledger.csv
+  - hedge-audit.json
+  - editing-rationale-report.md
