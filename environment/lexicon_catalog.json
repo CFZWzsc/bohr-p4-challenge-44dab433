@@ -1,0 +1,71 @@
+{
+  "catalog_version": "2.1.0",
+  "limitations": {
+    "non_randomized": {
+      "label_zh": "非随机/准实验设计",
+      "pattern": "(?:非随机|未随机|准实验|未实施随机分组|未进行随机分组|non-?randomi[sz]ed|quasi-?experimental)"
+    },
+    "observational": {
+      "label_zh": "观察性/回顾性/横断面研究",
+      "pattern": "(?:观察(?:性|试验|研究)|观测(?:性|试验|研究)|横断面|回顾性|队列观察|observational|cross-?sectional|retrospective)"
+    },
+    "small_sample": {
+      "label_zh": "样本规模有限/小样本",
+      "pattern": "(?:小样本|样本量(?:有限|偏小|较小)|样本数(?:有限|偏少)|small\\s+sample|limited\\s+sample|pilot\\s+cohort)"
+    },
+    "single_site": {
+      "label_zh": "单中心/单一站位或地点",
+      "pattern": "(?:单中心|单点|单站位|单一站位|单一地点|单一机构|单一地块|单一土壤|单一产地|single-?center|single-?site|single\\s+cohort)"
+    },
+    "attrition_missing": {
+      "label_zh": "失访/脱落/数据缺失",
+      "pattern": "(?:失访|脱落|缺失(?:值|数据|率)|样点缺失|时段(?:数据)?缺失|随访不全|attrition|loss\\s+to\\s+follow-?up|missing\\s+data|dropout)"
+    },
+    "self_reported": {
+      "label_zh": "自报/主观问卷测量",
+      "pattern": "(?:自报|自我报告|问卷自填|主观报告|self-?report(?:ed)?)"
+    },
+    "unblinded": {
+      "label_zh": "未设盲/开放标签",
+      "pattern": "(?:未盲法|未设盲|开放标签|非盲|unblinded|open-?label)"
+    },
+    "short_horizon": {
+      "label_zh": "短期观察/单季周期",
+      "pattern": "(?:随访(?:期|时间)(?:较短|有限)|短期(?:试验|观察|循环)|单(?:个)?(?:生长季|春季|夏季|秋季|冬季|季节)|单季|short-?term|short\\s+follow-?up|single\\s+season)"
+    },
+    "bench_or_in_vitro": {
+      "label_zh": "体外/台架小试/未放大验证",
+      "pattern": "(?:体外|实验室规模|台架小试|小试|放大验证|in\\s+vitro|bench-?scale|lab-?scale|scale-?up)"
+    },
+    "reported_confounding": {
+      "label_zh": "已记载混杂变量/基线差异",
+      "pattern": "(?:混杂(?:因素|变量)|协变量|基线差异|未测混杂|confound(?:er|ing)|baseline\\s+imbalance)"
+    },
+    "underpowered": {
+      "label_zh": "统计效能有限/探索性分析",
+      "pattern": "(?:检验效能(?:不足|有限)|统计效能(?:不足|偏低)|探索性分析|underpowered|exploratory\\s+analysis)"
+    },
+    "surrogate_endpoint": {
+      "label_zh": "替代终点/间接指标",
+      "pattern": "(?:替代终点|间接指标|代理指标|surrogate\\s+(?:endpoint|outcome|marker))"
+    }
+  },
+  "hedges": {
+    "strawman_retraction": "(?:(?:适用于(?:全球)?所有|覆盖全部|彻底解决|完全普适|放之四海).{0,55}(?:但并非|然而并非|并不能|不适用于所有|难以在所有)|(?:虽然|尽管)(?:不|未)能(?:说|宣称|断言|认为)(?:适用于(?:全球)?所有|完全解决|彻底消除|毫无例外)|(?:universally\\s+applicable|applicable\\s+to\\s+all|completely\\s+solves?).{0,70}(?:however|nevertheless|not\\s+in\\s+all|cannot\\s+be\\s+generalized))",
+    "stacked_hedges": "(?:(?:或许可能|可能或许|在一定程度上可能|似乎可能|或许在一定程度上|大概也许|某种程度上似乎|初步倾向于暗示|或许勉强提示|或许可能在某种程度上)|\\b(?:may|might|could)\\s+(?:perhaps|possibly|potentially|tentatively|conceivably)\\b|\\b(?:seems?|appears?)\\s+to\\s+(?:tentatively|possibly|potentially|somewhat)\\s+(?:suggest|indicate|imply)\\b|\\b(?:somewhat|arguably|tentatively)\\s+(?:may|might|could)\\b)",
+    "hollow_framing": "(?:(?:值得注意的是|需要指出的是|应当指出的是|必须强调的是|不可否认的是|毋庸置疑|显而易见的是|顺便一提|客观而言必须承认)|\\b(?:it\\s+is\\s+(?:important|worth|necessary|crucial)\\s+to\\s+(?:note|point\\s+out|emphasize)\\s+that)\\b|\\b(?:it\\s+should\\s+be\\s+noted\\s+that|needless\\s+to\\s+say|as\\s+is\\s+well\\s+known)\\b)",
+    "ungrounded_skepticism": "(?:(?:需谨慎解读|应当谨慎看待|仍应对(?:上述)?(?:结果|结论|发现)(?:保持|继续)存疑|仍存在诸多未知(?:干扰|混杂)?因素|未来仍需(?:大量|大规模|更多)研究(?:进一步)?验证)|\\b(?:should\\s+be\\s+interpreted\\s+with\\s+(?:extreme\\s+)?caution|readers\\s+should\\s+remain\\s+skeptical|various\\s+(?:unknown|unmeasured)\\s+factors|more\\s+(?:large-?scale\\s+)?(?:studies|research)\\s+(?:are|is)\\s+(?:urgently\\s+)?(?:needed|warranted))\\b)",
+    "self_undermining_caveat": "(?:(?:不可避免地存在一定局限|尚不能得出(?:任何)?明确结论|结果难以令人信服|尚不足以说明任何问题)|\\b(?:inevitably\\s+(?:has|suffers\\s+from)\\s+(?:certain|some)\\s+limitations|no\\s+firm\\s+conclusions?\\s+can\\s+be\\s+drawn)\\b)"
+  },
+  "patterns": {
+    "null_result": "(?:无(?:统计学)?显著(?:性)?差异|差异(?:无|不具有)统计学意义|未达(?:到)?(?:统计学)?显著|未见明显(?:改善|变化|差异)|未观察到(?:显著|明显)|阴性结果|未优于|并无显著变化|\\bno\\s+(?:statistically\\s+)?significant\\s+(?:difference|effect|improvement|change|association)\\b|\\bnot\\s+statistically\\s+significant\\b|\\bdid\\s+not\\s+(?:significantly\\s+)?differ\\b|\\bfailed\\s+to\\s+reach\\s+(?:statistical\\s+)?significance\\b|\\bnull\\s+(?:result|effect|finding)\\b|\\bp\\s*[>=≥]\\s*0?\\.0[5-9]\\d*|\\bp\\s*[>=≥]\\s*0?\\.[1-9]\\d*)",
+    "numeric": "(?<![A-Za-z0-9_])(?:(?:p|P|r|R|n|N|HR|OR|RR)\\s*[=<>≤≥]\\s*[-−+]?\\d+(?:\\.\\d+)?(?:[eE][-+]?\\d+)?|[-−+]?\\d+(?:\\.\\d+)?\\s*(?:%|°C|℃|K|dB|Hz|kHz|mV|V|mA|A|cm-2|cm²|m²|g/cm³|g/kg|mg/kg|mS|mg|μg|ug|kg|g|mL|μL|uL|L|mm|μm|um|nm|h|min|s|d|days?|weeks?|months?|years?|fold|×|x)|[-−+]?\\d+\\.\\d+(?:[eE][-+]?\\d+)?|\\b\\d{2,}\\b)(?![A-Za-z0-9_])",
+    "citation": "(?:\\[\\s*\\d+(?:\\s*[-–—,，]\\s*\\d+)*\\s*\\]|\\([A-Z][A-Za-z\\-]+(?:\\s+et\\s+al\\.)?(?:\\s*(?:&|and)\\s*[A-Z][A-Za-z\\-]+)?,\\s*(?:19|20)\\d{2}[a-z]?(?:\\s*;\\s*[A-Z][A-Za-z\\-]+[^()]{0,40})?\\)|（[\\u4e00-\\u9fff]{1,6}等[，,]\\s*(?:19|20)\\d{2}）|\\\\cite[a-z]*\\{[^}]+\\})",
+    "lock_signal": "(?:锁定(?:范围|段落|文本|声明)|授权外(?:保留)?|原样保留|不得修改|禁止改动|忠实翻译|原文直引|do\\s+not\\s+(?:edit|modify|alter)|locked\\s+(?:section|paragraph|text)|preserve\\s+verbatim|faithful\\s+translation)",
+    "abbrev_dot": "\\b(et\\s+al|Fig|Figs|Eq|Eqs|Ref|Refs|Tab|Table|Dr|Prof|No|vs|e\\.g|i\\.e|ca|approx)\\.",
+    "causal_overclaim": "(?:彻底证明(?:了)?因果|确凿证明.{0,12}因果|完全适用于(?:全球)?所有(?:人群|条件|场景|海域|土壤|地区)|毫无例外地(?:有效|成立)|绝对确保|\\b(?:proves?\\s+conclusively|definitively\\s+causes?|establishes?\\s+direct\\s+causation|guarantees?\\s+(?:in\\s+all|universal)|universally\\s+applicable\\s+to\\s+all|eliminates?\\s+all\\s+doubt)\\b)",
+    "confounder_clearance": "(?:已(?:完全|彻底)排除(?:了)?(?:所有|一切)?混杂(?:因素|变量)?|不存在任何(?:混杂|干扰)因素|\\b(?:completely\\s+free\\s+of\\s+confounding|all\\s+confounders?\\s+were\\s+eliminated)\\b)",
+    "null_zero_effect": "(?:证明(?:了)?完全无效应|确证无任何作用|证明毫无差异|\\bproves?\\s+(?:complete\\s+)?absence\\s+of\\s+effect\\b)",
+    "bracket_range": "\\[\\s*(\\d+(?:\\s*[-–—,，]\\s*\\d+)*)\\s*\\]"
+  }
+}

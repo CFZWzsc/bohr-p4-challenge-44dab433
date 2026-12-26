@@ -1,0 +1,73 @@
+skill_name: clarity-trim
+spec_version: "2.1.0"
+license: MIT
+declarative_catalog: "environment/lexicon_catalog.json"
+runtime_environment:
+  python_version: ">=3.10"
+  network_policy: strictly_offline
+  credentials_required: false
+  bytecode_suppression: true
+entrypoints:
+  cli: "python3 /skills/weekly-skill/scripts/trim_runner.py"
+  safe_smoke_wrapper: "python3 /skills/weekly-skill/scripts/run_skill_safe.py"
+packages:
+  stdlib_required:
+    - argparse
+    - collections
+    - contextlib
+    - csv
+    - hashlib
+    - io
+    - itertools
+    - json
+    - logging
+    - pathlib
+    - re
+    - shutil
+    - string
+    - subprocess
+    - sys
+    - tempfile
+    - xml.etree.ElementTree
+    - zipfile
+    - zlib
+  optional_guarded_extractors:
+    - name: python-docx
+      import_module: docx
+      fallback: stdlib_zip_xml
+    - name: PyMuPDF
+      import_module: fitz
+      fallback: stdlib_flate_stream
+    - name: pypdf
+      import_module: pypdf
+      fallback: stdlib_flate_stream
+    - name: pdftotext
+      binary: pdftotext
+      fallback: stdlib_flate_stream
+io_contract:
+  input_mount: "/input"
+  work_mount: "/app/work"
+  output_mount: "/app/output"
+  accepted_text_formats:
+    - json
+    - txt
+    - md
+    - tex
+    - yaml
+    - yml
+    - csv
+    - tsv
+    - docx
+    - pdf
+  result_json_max_bytes: 22528
+  deliverables:
+    - path: result.json
+      role: primary_dw02_machine_contract
+    - path: revised-manuscript.md
+      role: publication_ready_full_prose
+    - path: edit-diff-ledger.csv
+      role: sentence_level_triage_and_anchor_ledger
+    - path: hedge-audit.json
+      role: provenance_sha256_and_fidelity_metrics
+    - path: editing-rationale-report.md
+      role: chinese_human_review_report

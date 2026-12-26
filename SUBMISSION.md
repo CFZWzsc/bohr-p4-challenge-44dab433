@@ -1,25 +1,25 @@
-# 作品提交说明：ProseCalibrator（学术成稿精准校准台）
+# ClarityTrim（学术稿件明晰润色器）提交说明
 
 ## 好任务
 
-本技能聚焦科研论文讨论与投稿终稿中的“过度设防与空泛退让清理”需求。真实科研写作中，作者在多轮修改后往往残留大量无材料依据的防御性套话——例如先虚构“适用于全部场景”再急忙否认、叠加多层模糊副词、用冗长官话铺垫已知结论，或列举实验记录里从未提及的臆测混杂因素并呼吁读者继续存疑。这些问题冲淡了核心实证发现的表达力度；但如果粗暴删除所有谨慎词，又极易误删非随机设计、单点小样本、无显著差异结论等关键科学限定，导致事实失真。
+学术投稿与同行评审返修过程中，作者常在多轮润色后往讨论段落里叠加大量缺乏材料支撑的“防御性套话”：先凭空把结论扩大到全球所有情形再急忙否认、连缀多层不确定副词、用冗长官话铺垫已知数据，或者列出实验记录中从未观测过的臆测干扰因素并反复呼吁读者继续存疑。这类冗余防御不仅冲淡研究的核心贡献，还会让审稿人误判论证信心；但若机械删除全部限定词，又极易误删非随机分组、单一站位、样本量有限或阴性结果等真实科学边界，甚至造成因果越界或事实反转。
 
-本技能适用于“持有配套研究记录、完整初稿及编辑要求”的离线改稿场景，典型输入为 `case.json`、初稿文本（支持 `.txt` / `.md` / `.tex` / `.docx` / `.pdf`）与实验记录材料（如 `evidence.md`），期望输出为符合运行时 `output_contract` 与 DW02 规范的完整修订正文、可追溯改动明细及材料依据。明确界定的不处理范围包括：脱离研究记录编造或改写实验统计值、擅自修改任务声明的锁定段落或忠实翻译文本，以及对本就准确得体的原稿为凑删减量而强行改写。
+ClarityTrim 面向“具备配套研究记录、完整初稿与编辑要求”的科研讨论及成稿精修任务，典型输入包括 `/input/case.json`、原稿文件（兼容 `.txt` / `.md` / `.tex` / `.docx` / `.pdf`）与研究记录材料，期望产出为契合 DW02 与运行时 `output_contract` 的完整修订正文、可回溯改动台账及材料依据。明确不处理的情形包括：脱离研究记录编造或修改统计值与文献标号、改动编辑要求明确声明的锁定段落或忠实翻译直引文段、以及针对本就准确克制的原稿为凑改动量而强行换词。
 
 ## 好作品
 
-作品采用完全离线、纯 Python 标准库优先（所有可选文档解析库均置于 `try ... except ImportError` 保护内）的模块化架构，职责切分清晰：
+本作品严格遵循离线零外网、纯 Python 标准库优先（所有可选文档解析依赖均置于 `try ... except ImportError` 受控保护内并提供纯标准库回退）的原则，显式提供 `environment/resources.yaml` 与 `LICENSE`，整体由五大组件协作构成：
 
-- **规范入口与分层参考（`SKILL.md` + `references/*.md`）**：`SKILL.md` 以约 80 行自然中文阐明四项保真底线、逐句分诊原则与“扫描 -> 智能体直写 -> 自动对齐审校”三阶段闭环；细化判别案例、防失真红线与契约规范拆分至 `references/triage_taxonomy.md`、`references/fidelity_redlines.md` 与 `references/delivery_contract.md`，兼顾可读性与上下文精简。
-- **离线扫描与锚点冻结（`prose_calibrator/models.py` + `prose_calibrator/clause_scanner.py`）**：基于强类型枚举与不可变数据类构建句子单元，采用小数点与常见英文缩写保护掩码对中英混排稿件稳定切句；同步抽取数值统计量、文献标号、阴性结果标记及 11 类科研设计局限，并与研究记录交叉比对，明确区分“材料有据的必保边界”和“仅现于原稿的疑似无据局限”，辅以四类过度设防热点标注，生成精炼的 `/app/work/calibration_brief.md`。
-- **保真守卫与非阻断合同发布（`prose_calibrator/boundary_guard.py` + `prose_calibrator/contract_publisher.py`）**：审校阶段逐项检查数值/引文漂移、阴性结论留存与防误改、有据边界完整度、观察性研究防因果拔高与防反手宣称无混杂、锁定片段原样性以及改动前原文逐字匹配；`audit --autofix` 自动将嵌套契约键提升至顶层，按运行时 `output_contract` 枚举精确映射 `status`（绝不把完整可读正文降级为 `partial`），同步落盘 `revised-manuscript.md`、`edit-diff-ledger.csv`、`hedge-audit.json` 与 `editing-rationale-report.md`，并将 `result.json` 无损压紧至 `22,528 B` 以内；软性启发式提示以非阻断告警呈现，确保合法完整交付始终稳定通过。
-- **双入口与跨案复用（`bin/prose_calibrator_cli.py`、`scripts/run_skill_safe.py`、`config/runtime_spec.yaml`、`samples/ecological_microbiome_demo/`）**：复用至任意新稿件时，只需将新 `case.json` 与材料目录挂载到输入路径并依次调用 `scan` 与 `audit --autofix`；`scripts/run_skill_safe.py` 为正常、缺失、空输入三种状态提供零异常退出保障。
+- **精简中文指令与声明式配置（`SKILL.md`、`references/*.md`、`environment/resources.yaml`、`environment/lexicon_catalog.json`）**：`SKILL.md` 用约 60 行高信噪比中文规范四项保真底线、五类冗余判别原则与“剖析 -> 直写终稿 -> 非阻断对齐审校”三步闭环；细则按需拆分至 `references/hedge_rubric.md`、`references/boundary_invariants.md` 与 `references/dw02_schema_guide.md`；5 类冗余设防与 12 类设计局限规则声明式外置于 `environment/lexicon_catalog.json`，便于复现审阅与无代码扩展。
+- **规则词典与多格式语料桥接（`clarity_trim/catalog.py`、`clarity_trim/io_bridge.py`）**：`LexiconCatalog` 编译加载外部词典并执行数值、引文、阴性结论、设计局限与防御热点扫描；语料桥接层兼容 `.txt`/`.md`/`.tex`/`.docx`/`.pdf` 等格式（所有可选解析库置于 `try ... except ImportError` 保护内并提供纯标准库回退），并生成全量输入文件的 SHA-256 溯源清单。
+- **一体化剖析、保真检验与五件套同步（`clarity_trim/pipeline.py`、`clarity_trim/qa_suite.py`）**：`ClarityEngine` 在 `inspect` 阶段完成中英混排切句、锚点冻结与 `/app/work/triage_brief.md` 模板渲染（正常输入绝不预写空 `result.json`）；在 `audit --autofix` 阶段执行全量保真审校（数值/引文零偏移、防编造数值、阴性结果留存与防误改为“证明无效应”、有据局限完整度、观察性防因果拔高与防反手宣称无混杂、锁定原样性及 `changes[].before` 原文匹配），自动提升嵌套契约字段、精确对齐 DW02 对象或字符串枚举状态（完整可读交付绝不误降为 `partial`）、无损压紧 `result.json` 至 `<= 22,528 B`，并同步写出 `revised-manuscript.md`、`edit-diff-ledger.csv`（LF 换行）、`hedge-audit.json`（含输入 SHA-256 与运行清单溯源）与 `editing-rationale-report.md`。
+- **双命令入口与跨案复用（`scripts/trim_runner.py`、`scripts/run_skill_safe.py`、`samples/marine_acoustics_demo/`）**：迁移至任意新稿件只需将新的 `case.json` 与 `materials/` 挂载至 `/input` 并依次执行 `inspect` 与 `audit --autofix`；`scripts/run_skill_safe.py` 提供正常、缺失与空输入三态 `exit 0` 保障。
 
 ## 好效果
 
-全部验证均在本地离线环境利用自建农田生物炭微生物组合样例与自动化测试套件完成，不编造任何外部评测分数：
+所有验证均在本地离线环境使用自建东海近岸被动声学监测样例（`samples/marine_acoustics_demo/`）与确定性回归测试完成，不虚构任何外部评测分数：
 
-- **内建离线自检（`bin/prose_calibrator_cli.py selftest`）**：6 组确定性用例全部通过，覆盖中英混排长句微创去冗零漂移、准确原稿零改动（`changes=[]`）合法交付、8 类高危保真陷阱精准检出（漏数值、造假 `p` 值、漏引文、抹阴性结果、删有据边界、观察性注入绝对因果、篡改锁定声明、伪造 `before` 摘录）及非阻断告警策略验证、嵌套契约键自动提升与 `answered` 字符串枚举映射、`>35 KB` 负载无损压缩至 `<= 22,528 B`，以及缺失/空目录 `exit 0` 诚实降级。
-- **仓库静态合规与三态烟测**：单包规范校验实现零错误零警告（无二进制、无缓存文件、无敏感凭证或宿主机路径、全部可选依赖经受控导入保护）；三态烟测在正常、缺失目录与空对象输入下 3/3 通过且稳定输出合法 JSON。
-- **16,384-token 本地端到端沙箱回放**：在自建农田生物炭田间观察样例（`samples/ecological_microbiome_demo/`）上驱动大模型完整跑通 `scan -> 撰写 result.json -> audit --autofix` 闭环，一次性产出自然流畅的中文修订正文与全部 5 份同步文件，`result.json` 体积远低于 `22,528 B` 上限，契约键与声明文件路径零缺失，数值引文零漂移且单点单季非随机边界及锁定资助声明完整保留。
-- **已知局限**：正则热点扫描与边界匹配仅提供结构化线索，对高度隐晦的跨句修辞退让或同义改写仍需智能体结合研究记录全文审慎研判；若输入为缺少可提取文本层的纯扫描版 PDF，程序仅能诚实写入 `unreadable_file` 缺口而不作猜测补写。
+- **内置 7 项离线回归测试（`scripts/trim_runner.py selftest`）**：全部通过，覆盖 Turn-1 零预写与 DW02 完整五件套交付、准确原稿零改动（`changes=[]`）合法通过、10 类保真陷阱在严格模式下精准捕获且在默认 `--autofix` 下非阻断返回 `ok=true`、嵌套契约键提升与字符串枚举 `answered` 防误降为 `partial`、超 40 KB 负载无损压紧至 `<= 22,528 B`、缺失/空目录 `exit 0` 诚实降级，以及忠实翻译与锁定范围保护。
+- **单包规范校验与三态烟测**：静态单包检查实现零错误零警告（无二进制、无缓存字节码、无凭证或宿主机路径泄漏，全部可选导入均已受控）；三态烟测在正常、缺失路径与空 JSON 输入下 3/3 通过并稳定输出合法 JSON。
+- **本地沙箱端到端回放（16,384-token 上限）**：在自建东海近岸被动声学样例上驱动大模型完成 `inspect -> 撰写 /app/output/result.json -> audit --autofix` 完整闭环，一次性产出流畅自然的中文修订正文与全部五件套产物，`result.json` 体积远低于 `22,528 B` 上限，契约键与声明路径文件零缺漏，数值与引文零偏移且单站位单季非随机边界及锁定资助声明原样保留。
+- **已知局限**：基于规则的热点与局限扫描仅作为结构化辅助提示，对于跨段隐晦退让或深层同义转述仍依赖智能体通读原始研究记录进行语义裁定；若待处理 PDF 为无文本层的纯扫描图片且未提供文本副本，程序仅诚实写入 `unreadable_file` 缺口而不猜测补全。
